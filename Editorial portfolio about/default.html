@@ -1,0 +1,183 @@
+<style>
+  .about {
+    width: 100%;
+    height: 100dvh;
+    min-height: 650px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about h2 {
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .about p {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--text-mid);
+    max-width: 620px;
+    margin: 0 auto 36px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s;
+  }
+
+  .about-images {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 36px;
+  }
+
+  .about-image {
+    width: 50%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    position: relative;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease-in-out;
+  }
+
+  .about-image:hover {
+    filter: grayscale(0%);
+  }
+  
+  .image-reveal {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .image-reveal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.12);
+    transition: transform 1.6s cubic-bezier(0.16,1,0.3,1);
+    will-change: transform;
+  }
+
+  .about.visible h2,
+  .about.visible p {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .about.visible .image-reveal {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .about.visible .image-reveal img {
+    transform: scale(1);
+  }
+
+  .about-image:nth-child(2) .image-reveal,
+  .about-image:nth-child(2) img {
+    transition-delay: 0.18s;
+  }
+
+  @media (max-width: 768px) {
+    .about {
+      padding: 40px 24px;
+      min-height: 600px;
+    }
+
+    .about-content {
+      max-width: 100%;
+    }
+
+    .about p {
+      margin-bottom: 28px;
+    }
+
+    .about-images {
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .about-image {
+      aspect-ratio: 3/4;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about h2,
+    .about p,
+    .image-reveal,
+    .image-reveal img {
+      transition: none;
+    }
+
+    .image-reveal,
+    .image-reveal img {
+      transform: none;
+      clip-path: none;
+    }
+  }
+</style>
+
+<section id="about" class="about">
+  <div class="about-content">
+    <h2 data-edit="about_title">A Little About Me</h2>
+    <p data-edit="about_description">I believe great architecture is about designing exceptional homes, not just houses.</p>
+
+    <div class="about-images">
+      <div class="about-image reveal-image">
+        <div class="image-reveal">
+          <img data-edit="about_image_1" src="about1.jpeg" alt="Portrait photograph" />
+        </div>
+      </div>
+      <div class="about-image reveal-image">
+        <div class="image-reveal">
+          <img data-edit="about_image_2" src="about2.jpeg" alt="Portrait photograph" />
+        </div>
+      </div>
+    </div>
+
+    <p data-edit="about_description">I am Bonga Ntshingila, an emerging architectural designer passionate about minimalist forms, modern simplicity, and intentional spaces. I believe in creating a balance between subtle elements and distinctive features, where form meets function to shape meaningful, timeless architecture.</p>
+  </div>
+</section>
+
+<script>
+  const aboutSection = document.querySelector('.about');
+
+  const aboutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        aboutSection.classList.add('visible');
+        aboutObserver.unobserve(aboutSection);
+      }
+    });
+  }, {
+    threshold: 0.6
+  });
+
+  aboutObserver.observe(aboutSection);
+</script>

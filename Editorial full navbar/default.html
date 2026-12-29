@@ -1,0 +1,625 @@
+
+<style>
+
+/* ===== NAVBAR ===== */
+
+.navbar{
+  width:100%;
+  height:82px;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:30;
+  transition:background .3s;
+  box-sizing:border-box;
+}
+
+.navbar.scrolled,
+.navbar.menu-open{
+  background:#fff;
+}
+
+.nav-logo{
+  position:relative;
+  z-index:32;
+  font-size:23px;
+  font-weight:600;
+  letter-spacing:1px;
+  color:#fff;
+  text-decoration:none;
+  transition:color .3s;
+}
+
+.navbar.scrolled .nav-logo,
+.navbar.menu-open .nav-logo{
+  color:#202020;
+}
+
+/* ===== BURGER ===== */
+
+.nav-toggle{
+  position:relative;
+  z-index:32;
+  width:40px;
+  height:40px;
+  padding:8px 4px;
+  border:0;
+  background:none;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  cursor:pointer;
+}
+
+.nav-toggle span{
+  width:28px;
+  height:1.5px;
+  background:#fff;
+  display:block;
+  transition:transform .3s,background .3s;
+}
+
+.navbar.scrolled .nav-toggle span,
+.navbar.menu-open .nav-toggle span{
+  background:#202020;
+}
+
+.navbar.menu-open .nav-toggle span:first-child{
+  transform:translateY(4.25px) rotate(45deg);
+}
+
+.navbar.menu-open .nav-toggle span:last-child{
+  transform:translateY(-4.25px) rotate(-45deg);
+}
+
+/* ===== DESKTOP DRAWER ===== */
+
+.nav-links{
+  position:fixed;
+  inset:0;
+  z-index:31;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  box-sizing:border-box;
+  background:#fff;
+
+  display:grid;
+
+  /* Explicit four-column layout */
+
+  grid-template-columns:1fr 1fr 1fr 1fr;
+  grid-template-rows:1fr;
+
+  gap:2px;
+  padding:6% 6%;
+
+  transform:translateY(-100%);
+  visibility:hidden;
+
+  transition:
+    transform .55s cubic-bezier(.16,1,.3,1),
+    visibility .55s;
+}
+
+.nav-links.active{
+  transform:translateY(0);
+  visibility:visible;
+}
+
+/* ===== COLUMN 1: NAVIGATION ===== */
+
+.nav-menu-items{
+  grid-column:1;
+  grid-row:1;
+
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+
+  gap:22px;
+  padding-bottom:70px;
+
+  box-sizing:border-box;
+  min-width:0;
+}
+
+.nav-links a{
+  font-size:clamp(20px,2vw,28px);
+  font-weight:300;
+  letter-spacing:-.03em;
+  color:#202020;
+  text-decoration:none;
+  transition:opacity .3s;
+}
+
+.nav-links a:hover{
+  opacity:.5;
+}
+
+/* ===== COLUMN 2: CONTACT AND CTA ===== */
+
+.nav-cta-column{
+  grid-column:2;
+  grid-row:1;
+
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+
+  padding-bottom:70px;
+  box-sizing:border-box;
+  min-width:0;
+}
+
+/* Contact details */
+
+.nav-contact{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.nav-contact a{
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:.01em;
+  line-height:1.5;
+  color:#777;
+  text-decoration:none;
+  transition:color .3s;
+}
+
+.nav-contact a:hover{
+  color:#202020;
+}
+
+/* CTA */
+
+.nav-links .nav-cta{
+  display:inline-block;
+  background:#202020;
+  color:#fff;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:16px 26px;
+  text-decoration:none;
+  transition:background .3s,color .3s;
+}
+
+.nav-links .nav-cta:hover{
+  background:#874f2a;
+  color:#fff;
+  opacity:1;
+}
+
+/* ===== COLUMN 3 AND 4: IMAGES ===== */
+
+.nav-image-column{
+  position:relative;
+  grid-row:1;
+
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+
+  overflow:hidden;
+}
+
+/* Explicit desktop column placement */
+
+.nav-image-column.image-one{
+  grid-column:3;
+}
+
+.nav-image-column.image-two{
+  grid-column:4;
+}
+
+.nav-image-column img{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+  object-position:center;
+
+  display:block;
+
+  transition:transform .8s cubic-bezier(.16,1,.3,1);
+}
+
+.nav-image-column:hover img{
+  transform:scale(1.035);
+}
+
+/* Hidden on desktop */
+
+.nav-mobile-image{
+  display:none;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+  .navbar{
+    height:72px;
+    padding:0 22px;
+  }
+
+  .nav-logo{
+    font-size:20px;
+  }
+
+  /* Full-screen mobile drawer */
+
+  .nav-links{
+    display:flex;
+    flex-direction:column;
+
+    padding:0;
+    gap:0;
+
+    overflow:hidden;
+  }
+
+  /* ===== TOP HALF IMAGE ===== */
+
+  .nav-mobile-image{
+    display:block;
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:50%;
+
+    overflow:hidden;
+  }
+
+  .nav-mobile-image img{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:center;
+
+    display:block;
+  }
+
+  /* Hide desktop images */
+
+  .nav-image-column{
+    display:none;
+  }
+
+  /* ===== BOTTOM NAVIGATION AREA ===== */
+
+  .nav-menu-items{
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:125px;
+
+    width:100%;
+
+    padding:0 28px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-end;
+
+    gap:20px;
+
+    box-sizing:border-box;
+  }
+
+  .nav-links a{
+    font-size:28px;
+  }
+
+  /* ===== BOTTOM CTA ===== */
+
+  .nav-cta-column{
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    width:100%;
+
+    padding:0 28px 35px;
+
+    display:flex;
+    flex-direction:column;
+
+    box-sizing:border-box;
+  }
+
+  /* Hide contact details on mobile */
+
+  .nav-contact{
+    display:none;
+  }
+
+  .nav-links .nav-cta{
+    display:block;
+    width:100%;
+
+    box-sizing:border-box;
+
+    text-align:center;
+
+    padding:17px 20px;
+    font-size:12px;
+  }
+
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media(prefers-reduced-motion:reduce){
+
+  .nav-links,
+  .nav-toggle span,
+  .nav-logo,
+  .nav-image-column img{
+    transition:none;
+  }
+
+}
+
+</style>
+
+
+<!-- ===== NAVBAR ===== -->
+
+<nav class="navbar">
+
+  <a href="#" class="nav-logo" data-edit="nav_logo">
+    BONGA N
+  </a>
+
+  <button
+    class="nav-toggle"
+    id="navToggle"
+    aria-label="Open menu"
+    aria-expanded="false"
+    aria-controls="navMenu"
+  >
+    <span></span>
+    <span></span>
+  </button>
+
+
+  <!-- ===== MENU DRAWER ===== -->
+
+  <div class="nav-links" id="navMenu">
+
+
+    <!-- MOBILE IMAGE -->
+
+    <div class="nav-mobile-image">
+
+      <img
+        src="https://i.pinimg.com/736x/92/8e/4a/928e4aa40a35b2888b60c517ba3c354f.jpg"
+        data-edit="nav_mobile_image"
+        alt="Architectural photography"
+      />
+
+    </div>
+
+
+    <!-- COLUMN 1: NAVIGATION -->
+
+    <div class="nav-menu-items">
+
+      <a href="#about" data-edit="nav_link_1">
+        About Me
+      </a>
+
+      <a href="#services" data-edit="nav_link_2">
+        Services
+      </a>
+
+      <a href="#contact" data-edit="nav_link_3">
+        Contact
+      </a>
+
+    </div>
+
+
+    <!-- COLUMN 2: CONTACT AND CTA -->
+
+    <div class="nav-cta-column">
+
+      <div class="nav-contact">
+
+        <a
+          href="tel:+27123456789"
+          data-edit="nav_phone"
+          data-edit-role="href"
+        >
+          +27 79 444 2525
+        </a>
+
+        <a
+          href="mailto:bongantshingila8@gmail.com"
+          data-edit="nav_email_1"
+          data-edit-role="href"
+        >
+          bongantshingila8@gmail.com
+        </a>
+
+        <a
+          href="mailto:ntshingilabonga3@gmail.com"
+          data-edit="nav_email_2"
+          data-edit-role="href"
+        >
+          ntshingilabonga3@gmail.com
+        </a>
+
+      </div>
+
+      <a
+        href="#contact"
+        class="nav-cta"
+        data-edit="nav_cta"
+      >
+        hire Me
+      </a>
+    </div>
+
+
+    <!-- COLUMN 3: FIRST IMAGE -->
+
+    <div class="nav-image-column image-one">
+
+      <img
+        src="https://i.pinimg.com/736x/ca/42/e6/ca42e67e9430ff4e4875f5f73f11a94f.jpg"
+        data-edit="nav_image_1"
+        alt="Architectural exterior photography"
+      />
+
+    </div>
+
+
+    <!-- COLUMN 4: SECOND IMAGE -->
+
+    <div class="nav-image-column image-two">
+      <img
+        src="https://i.pinimg.com/736x/cb/96/79/cb967920b420a545e28285aec4e800b5.jpg"
+        data-edit="nav_image_2"
+        alt="Modern architectural interior photography"
+      />
+    </div>
+  </div>
+
+</nav>
+
+
+<script>
+
+/* ===== NAVIGATION FUNCTIONALITY ===== */
+
+const navMenu = document.querySelector('#navMenu');
+const navbar = document.querySelector('.navbar');
+const navToggle = document.querySelector('#navToggle');
+
+
+function openNav(){
+
+  navMenu.classList.add('active');
+
+  navbar.classList.add('menu-open');
+
+  navToggle.setAttribute('aria-expanded','true');
+
+  navToggle.setAttribute('aria-label','Close menu');
+
+  document.body.style.overflow='hidden';
+
+}
+
+
+function closeNav(){
+
+  navMenu.classList.remove('active');
+
+  navbar.classList.remove('menu-open');
+
+  navToggle.setAttribute('aria-expanded','false');
+
+  navToggle.setAttribute('aria-label','Open menu');
+
+  document.body.style.overflow='';
+
+}
+
+
+/* ===== BURGER TOGGLE ===== */
+
+navToggle.addEventListener('click',()=>{
+
+  if(navMenu.classList.contains('active')){
+
+    closeNav();
+
+  }else{
+
+    openNav();
+
+  }
+
+});
+
+
+/* ===== CLOSE AFTER NAVIGATION ===== */
+
+navMenu.querySelectorAll('a').forEach(link=>{
+
+  link.addEventListener('click',closeNav);
+
+});
+
+
+/* ===== NAVBAR SCROLL STATE ===== */
+
+function updateNavbar(){
+
+  if(!navbar.classList.contains('menu-open')){
+
+    navbar.classList.toggle(
+      'scrolled',
+      window.scrollY>0
+    );
+  }
+}
+
+
+window.addEventListener(
+  'scroll',
+  updateNavbar,
+  {passive:true}
+);
+
+updateNavbar();
+
+
+/* ===== ESCAPE TO CLOSE ===== */
+
+document.addEventListener('keydown',event=>{
+  if(
+    event.key==='Escape' &&
+    navMenu.classList.contains('active')
+  ){
+    closeNav();
+  }
+
+});
+
+</script>

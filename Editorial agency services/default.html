@@ -1,0 +1,419 @@
+
+<style>
+
+/* ===== SKILLS SECTION ===== */
+
+.services-section{
+  width:100%;
+  background:#fff;
+  color:#202020;
+  padding:120px 6%;
+  box-sizing:border-box;
+}
+
+.services-inner{
+  max-width:1600px;
+  margin:0 auto;
+}
+
+/* ===== DESKTOP EDITORIAL LAYOUT ===== */
+
+.services-layout{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1px;
+  width:100%;
+  height:100dvh;
+  min-height:650px;
+}
+
+/* ===== INTRO COLUMN ===== */
+
+.services-intro{
+  grid-column:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:0 24px 0 0;
+  box-sizing:border-box;
+  min-width:0;
+}
+
+.services-intro h2{
+  margin:0;
+  font-size:clamp(38px,3.5vw,58px);
+  font-weight:300;
+  line-height:1.08;
+  letter-spacing:-2px;
+}
+
+.services-intro p{
+  max-width:100%;
+  margin:0;
+  font-size:16px;
+  font-weight:300;
+  line-height:1.8;
+  color:#666;
+}
+
+/* ===== SKILL CARDS ===== */
+
+.services-cards{
+  grid-column:2 / 5;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;
+  width:100%;
+  height:100%;
+  min-width:0;
+}
+
+.service-card{
+  position:relative;
+  min-width:0;
+  height:100%;
+  overflow:hidden;
+  background:#222;
+  color:#fff;
+}
+
+.service-card>img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform 1s cubic-bezier(.16,1,.3,1);
+}
+
+.service-card:hover>img{
+  transform:scale(1.04);
+}
+
+/* ===== CARD OVERLAY ===== */
+
+.service-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.78) 0%,
+    rgba(0,0,0,.2) 45%,
+    rgba(0,0,0,0) 75%
+  );
+}
+
+/* ===== CARD CONTENT ===== */
+
+.service-content{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  padding:40px 32px;
+  z-index:1;
+  box-sizing:border-box;
+}
+
+.service-content h3{
+  margin:0 0 14px;
+  font-size:clamp(24px,2.2vw,34px);
+  font-weight:400;
+  line-height:1.15;
+}
+
+.service-content p{
+  max-width:420px;
+  margin:0;
+  font-size:15px;
+  font-weight:300;
+  line-height:1.7;
+  color:rgba(255,255,255,.85);
+}
+
+/* ===== REVEAL ANIMATION ===== */
+
+.reveal-service{
+  opacity:0;
+  transform:translateY(35px);
+  transition:
+    opacity 1.3s ease,
+    transform 1.3s cubic-bezier(.16,1,.3,1);
+}
+
+.reveal-service.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Staggered card entrance */
+
+.service-card:nth-child(1){
+  transition-delay:.2s;
+}
+
+.service-card:nth-child(2){
+  transition-delay:.35s;
+}
+
+.service-card:nth-child(3){
+  transition-delay:.5s;
+}
+
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+  .services-section{
+    padding:90px 22px;
+  }
+
+  .services-layout{
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    min-height:0;
+    gap:0;
+  }
+
+  /* Intro returns to original stacked layout */
+
+  .services-intro{
+    display:block;
+    padding:0;
+    margin-bottom:35px;
+  }
+
+  .services-intro h2{
+    font-size:40px;
+    letter-spacing:-1.2px;
+    margin-bottom:22px;
+  }
+
+  .services-intro p{
+    max-width:650px;
+    font-size:15px;
+  }
+
+  /* Cards stack vertically */
+
+  .services-cards{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:auto;
+    min-height:0;
+    gap:1px;
+  }
+
+  .service-card{
+    flex:none;
+    width:100%;
+    height:60dvh;
+    min-height:450px;
+  }
+
+  .service-content{
+    padding:30px 24px;
+  }
+
+  .service-content h3{
+    font-size:28px;
+  }
+
+  .service-content p{
+    font-size:14px;
+    line-height:1.7;
+  }
+
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media(prefers-reduced-motion:reduce){
+
+  .reveal-service{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+
+  .service-card>img{
+    transition:none;
+  }
+
+}
+
+</style>
+
+
+<!-- ===== SKILLS SECTION ===== -->
+
+<section class="services-section" id="services">
+
+  <div class="services-inner">
+
+    <div class="services-layout">
+
+
+      <!-- COLUMN 1: INTRODUCTION -->
+
+      <div class="services-intro reveal-service">
+
+        <h2 data-edit="services_title">
+          Technical Skills & Expertise
+        </h2>
+
+        <p data-edit="services_description">
+          Proficient in industry-leading architectural design
+          and BIM software, translating concepts into
+          precise digital models, technical drawings
+          and architectural documentation.
+        </p>
+
+      </div>
+
+
+      <!-- COLUMNS 2, 3 AND 4: SKILL CARDS -->
+
+      <div class="services-cards">
+
+
+        <!-- AUTOCAD -->
+
+        <div class="service-card reveal-service">
+
+          <img
+            src="https://i.pinimg.com/1200x/fb/2d/5a/fb2d5a360ac60e398cfa63677c9f3516.jpg"
+            alt="AutoCAD architectural technical drawing"
+            data-edit="service_image_1"
+          >
+
+          <div class="service-overlay"></div>
+
+          <div class="service-content">
+
+            <h3 data-edit="service_title_1">
+              AutoCAD
+            </h3>
+
+            <p data-edit="service_description_1">
+              Technical drafting, detailed architectural
+              drawings, precise dimensioning and
+              construction documentation.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- REVIT -->
+
+        <div class="service-card reveal-service">
+
+          <img
+            src="https://i.pinimg.com/736x/1d/ee/a2/1deea2d5943248eaae784ae2cf31b53a.jpg"
+            alt="Revit architectural building information model"
+            data-edit="service_image_2"
+          >
+
+          <div class="service-overlay"></div>
+
+          <div class="service-content">
+
+            <h3 data-edit="service_title_2">
+              Revit
+            </h3>
+
+            <p data-edit="service_description_2">
+              Building Information Modelling, coordinated
+              architectural models, documentation and
+              integrated design development.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ARCHICAD -->
+
+        <div class="service-card reveal-service">
+
+          <img
+            src="https://i.pinimg.com/736x/73/4d/0b/734d0bdd874493ce567187fad4456642.jpg"
+            alt="Archicad architectural design and 3D modelling"
+            data-edit="service_image_3"
+          >
+
+          <div class="service-overlay"></div>
+
+          <div class="service-content">
+
+            <h3 data-edit="service_title_3">
+              Archicad
+            </h3>
+
+            <p data-edit="service_description_3">
+              Architectural modelling, 3D visualisation,
+              design development and comprehensive
+              project documentation.
+            </p>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<script>
+
+/* ===== SCROLL REVEAL ===== */
+
+const serviceRevealObserver = new IntersectionObserver(
+
+  (entries,observer)=>{
+
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        entry.target.classList.add('is-visible');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+
+  {
+    threshold:.1
+  }
+
+);
+
+
+document.querySelectorAll(
+  '.services-section .reveal-service'
+).forEach(item=>{
+
+  serviceRevealObserver.observe(item);
+
+});
+
+
+</script>

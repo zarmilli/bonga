@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-edit="meta_title">Template base</title>
+    <meta name="description" data-edit="seo_description" content="Template base description" />
+    <link rel="icon" id="favicon" href="" />
+    <meta property="og:title"       id="og-title"       content="Template base" />
+    <meta property="og:description" id="og-description" content="Template base description" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{margin:0;font-family:'Outfit',sans-serif}
+
+    </style>
+</head>
+<body>
+    <!-- block:Editorial full navbar -->
+    <!-- block:Editorial portfolio hero -->
+    <!-- block:Editorial portfolio about -->
+    <!-- block:Editorial agency services -->
+    <!-- block:Editorial agency philosophy -->
+    <!-- block:Editorial agency stats -->
+    <!-- block:Editorial agency cta -->
+    <!-- block:Editorial agency footer -->
+    <script>
+    (async () => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
+      const slots = [];
+      let comment;
+
+      while ((comment = walker.nextNode())) {
+        const match = comment.nodeValue?.match(/^ block:(.+) $/);
+        if (match) slots.push({ comment, slot: match[1] });
+      }
+
+      await Promise.all(slots.map(async ({ comment, slot }) => {
+        const blockUrl = new URL(`${encodeURIComponent(slot)}/default.html`, document.baseURI);
+        const response = await fetch(blockUrl);
+        if (!response.ok) {
+          throw new Error(`Failed to load default ${slot} block: ${response.status}`);
+        }
+
+        const blockHtml = await response.text();
+        const parsed = new DOMParser().parseFromString(
+          "<body>" + blockHtml + "</bo" + "dy>",
+          "text/html"
+        );
+        const blockRoot = Array.from(parsed.body.children).find(
+          (element) => !["STYLE", "SCRIPT"].includes(element.tagName)
+        );
+        blockRoot?.setAttribute("data-editor-block", slot);
+
+        const fragment = document.createDocumentFragment();
+        while (parsed.body.firstChild) fragment.append(parsed.body.firstChild);
+        const scripts = Array.from(fragment.querySelectorAll("script"));
+        comment.replaceWith(fragment);
+
+        scripts.forEach((script) => {
+          // Live Server injects reload scripts into fetched HTML fragments.
+          if (script.textContent.includes("WebSocket")) {
+            script.remove();
+            return;
+          }
+
+          const activeScript = document.createElement("script");
+          Array.from(script.attributes).forEach(({ name, value }) => {
+            activeScript.setAttribute(name, value);
+          });
+          activeScript.textContent = script.textContent;
+          script.replaceWith(activeScript);
+        });
+      }));
+    })();
+    </script>
+
+</body>
+</html>
